@@ -444,6 +444,9 @@ services:
       GOLDFIN_APPLE_REDIRECT_URI:
       GOLDFIN_APPLE_ADMINS:
       GOLDFIN_APPLE_MEMBERS:
+      # Open sign-up (docs/open-sign-up.md), passed only when .env sets them.
+      KONG_BOT_OPEN_SIGNUP:
+      KONG_BOT_OPEN_SIGNUP_NAME:
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8799/api/health | grep -q kong-bot"]
       interval: 30s

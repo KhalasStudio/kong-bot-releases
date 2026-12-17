@@ -1,0 +1,15 @@
+# The bots' sandbox (docs/bot-box.md). The installer adds this file through COMPOSE_FILE in .env once
+# box/prepare-host.sh has installed the two profiles named here. Docker's defaults refuse the user namespaces bubblewrap
+# builds each bot's box from; these profiles allow them and refuse the rest of what Docker refuses. No --privileged, no
+# added capability.
+services:
+  kongbot:
+    environment:
+      KONG_BOT_BOT_BOX: "1"
+    security_opt:
+      - apparmor=kongbot-home-narrow
+      - seccomp=/etc/kong-bot/seccomp-kongbot-home.json
+      - no-new-privileges=true
+      # Docker masks parts of /proc and /sys, and the kernel then refuses the fresh /proc each box mounts. The AppArmor
+      # profile denies what the masks hid.
+      - systempaths=unconfined
